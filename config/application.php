@@ -104,6 +104,10 @@ Config::define('DISALLOW_FILE_EDIT', true);
 Config::define('DISALLOW_FILE_MODS', true);
 // Limit the number of post revisions that Wordpress stores (true (default WP): store every revision)
 Config::define('WP_POST_REVISIONS', env('WP_POST_REVISIONS') ?: true);
+// ACF Pro licence key, used for plugin updates
+if (env('ACF_PRO_KEY')) {
+    Config::define('ACF_PRO_LICENSE', env('ACF_PRO_KEY'));
+}
 
 /**
  * Debugging Settings

@@ -19,15 +19,15 @@ services:
       WORDPRESS_DB_HOST: db:3306
       WORDPRESS_DB_DATABASE: wpbase-dbname
       WORDPRESS_DB_USER: wpbase-user
-      WORDPRESS_DB_PASSWORD: ***REMOVED***
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
   db:
     image: mysql:5.7
     container_name: wpbase-db
     restart: unless-stopped
     environment:
       MYSQL_DATABASE: wpbase-dbname
-      MYSQL_ROOT_PASSWORD: ***REMOVED***
-      MYSQL_PASSWORD: ***REMOVED***
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
       MYSQL_USER: wpbase-user
       SERVICE_TAGS: dev
       SERVICE_NAME: mysql
@@ -43,7 +43,7 @@ services:
       - 8080:80
     environment:
       PMA_USER: wpbase-user
-      PMA_PASSWORD: ***REMOVED***
+      PMA_PASSWORD: ${DB_PASSWORD}
       PMA_HOST: db:3306
     depends_on:
       - db
